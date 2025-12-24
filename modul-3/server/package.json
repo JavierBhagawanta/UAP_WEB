@@ -1,0 +1,15 @@
+{
+  "name": "jb14-gym-api",
+  "version": "1.0.0",
+  "description": "Simple API for JB14 GYM (Demo Tugas 1)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "init-db": "node init_db.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6"
+  }
+}

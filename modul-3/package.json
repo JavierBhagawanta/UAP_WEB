@@ -1,0 +1,28 @@
+{
+  "name": "jb14-gym-fitness-frontend",
+  "version": "1.0.0",
+  "description": "JB14 GYM & FITNESS - Frontend with Vite & Tailwind CSS",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "watch": "tailwindcss -i src/main.css -o src/output.css --watch"
+  },
+  "keywords": [
+    "gym",
+    "fitness",
+    "management",
+    "vite",
+    "tailwind"
+  ],
+  "author": "JavierBhagawanta-202310370311314",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.16",
+    "tailwindcss": "^4.1.16",
+    "vite": "^5.0.0"
+  },
+  "dependencies": {}
+}
+

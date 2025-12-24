@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - JB14 GYM & FITNESS</title>
+    <link href="../output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-md p-8 space-y-8 bg-gray-800 rounded-lg shadow-lg">
+        <!-- Logo -->
+        <div class="text-center">
+            <h1 class="text-3xl font-extrabold text-red-500">JB14 GYM</h1>
+            <p class="text-gray-400 mt-2">Masuk ke Akun Anda</p>
+        </div>
+
+        <!-- Error Alert -->
+        <div id="errorAlert" class="hidden bg-red-500 text-white p-4 rounded-lg text-sm"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-6">
+            <!-- Email -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required
+                    class="w-full mt-1 px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                    placeholder="nama@email.com"
+                />
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-300">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required
+                    class="w-full mt-1 px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                    placeholder="Masukkan password"
+                />
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+                type="submit" 
+                class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+            >
+                Masuk
+            </button>
+        </form>
+
+        <!-- Register Link -->
+        <div class="text-center text-sm text-gray-400">
+            Belum punya akun? 
+            <a href="register.html" class="text-red-500 hover:text-red-400 font-semibold">Daftar di sini</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { AuthService } from '../js/auth.js';
+
+        const loginForm = document.getElementById('loginForm');
+        const errorAlert = document.getElementById('errorAlert');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                errorAlert.classList.add('hidden');
+                
+                await AuthService.login(email, password);
+
+                // Redirect ke dashboard
+                window.location.href = '../index.html';
+            } catch (error) {
+                errorAlert.textContent = error.message;
+                errorAlert.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "JB14 GYM API - Demo Tugas 1",
+    "_postman_id": "jb14-gym-demo",
+    "description": "Collection untuk 5 endpoint members",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Members (paginated)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/members?limit=5&page=1&search=&orderBy=id&sortBy=ASC",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["members"],
+          "query": [
+            { "key": "limit", "value": "5" },
+            { "key": "page", "value": "1" },
+            { "key": "search", "value": "" },
+            { "key": "orderBy", "value": "id" },
+            { "key": "sortBy", "value": "ASC" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Member by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/members/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["members","1"]
+        }
+      }
+    },
+    {
+      "name": "Create Member",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nama Baru\",\n  \"email\": \"baru@example.com\",\n  \"membership_type\": \"Monthly\",\n  \"join_date\": \"2025-12-03\",\n  \"phone\": \"08123456789\"\n}"
+        },
+        "url": { "raw": "http://localhost:4000/members", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["members"] }
+      }
+    },
+    {
+      "name": "Update Member",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Andi Updated\",\n  \"email\": \"andi.updated@example.com\"\n}"
+        },
+        "url": { "raw": "http://localhost:4000/members/1", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["members","1"] }
+      }
+    },
+    {
+      "name": "Delete Member",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { "raw": "http://localhost:4000/members/1", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["members","1"] }
+      }
+    }
+  ]
+}
